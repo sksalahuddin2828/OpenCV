@@ -84,8 +84,8 @@ def stack_images(scale, img_array):
     if rows_available:
         # Stack images horizontally
         hor = [np.hstack(img_row) for img_row in img_array]
-        # Stack rows vertically```python
-ver = np.vstack(hor)
+        # Stack rows vertically
+        ver = np.vstack(hor)
     else:
         # Stack images horizontally
         hor = np.hstack(img_array)

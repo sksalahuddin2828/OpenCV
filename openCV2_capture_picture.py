@@ -20,7 +20,7 @@ def change_res(width, height):
     cap.set(4, height)
 
 def rescale_frame(frame, percent=75):
-    scale_percent = 75
+    scale_percent = percent
     width = int(frame.shape[1] * scale_percent / 100)
     height = int(frame.shape[0] * scale_percent / 100)
     dim = (width, height)
@@ -43,4 +43,4 @@ while(True):
 
 # When everthing done release the capture
 cap.release()
-cv2.destroyAllWindows
+cv2.destroyAllWindows()
