@@ -2,7 +2,23 @@
 
 import cv2
 
-tracker = cv2.TrackerKCF_create()
+def create_tracker():
+    tracker_apis = [
+        lambda: cv2.TrackerKCF_create(),
+        lambda: cv2.legacy.TrackerKCF_create(),
+        lambda: cv2.TrackerKCF(),
+    ]
+    for api in tracker_apis:
+        try:
+            return api()
+        except AttributeError:
+            continue
+    raise ImportError(
+        "跟踪器模块不可用。请安装 opencv-contrib-python:\n"
+        "pip install opencv-contrib-python"
+    )
+
+tracker = create_tracker()
 
 cap = cv2.VideoCapture(0)
 
@@ -45,6 +61,9 @@ while True:
   
     if cv2.waitKey(1) & 0xff == ord('q'):
        break
+
+cap.release()
+cv2.destroyAllWindows()
 
 
 #----------------------------------------------------------------------------------------------------------

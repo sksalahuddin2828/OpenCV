@@ -8,12 +8,7 @@ cap.set(3, frameWidth)
 cap.set(4, frameHeight)
 
 def emptyFunction(a):
-    threshold1 = cv2.getTrackbarPos("Threshold1", "Parameters")
-    threshold2 = cv2.getTrackbarPos("Threshold2", "Parameters")
-    area = cv2.getTrackbarPos("Area", "Parameters")
-    print("Threshold1:", threshold1)
-    print("Threshold2:", threshold2)
-    print("Area:", area)
+    pass
 
 cv2.namedWindow("HSV")
 cv2.resizeWindow("HSV", 640, 240)
