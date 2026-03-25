@@ -20,27 +20,32 @@ def change_res(width, height):
     cap.set(4, height)
 
 def rescale_frame(frame, percent=75):
-    scale_percent = 75
+    scale_percent = percent
     width = int(frame.shape[1] * scale_percent / 100)
     height = int(frame.shape[0] * scale_percent / 100)
     dim = (width, height)
     return cv2.resize(frame, dim, interpolation = cv2.INTER_AREA)
 
-while(True):
-    # Capture frame by frame
-    ret, frame = cap.read()
-    frame = rescale_frame(frame, percent = 30)
+try:
+    while(True):
+        # Capture frame by frame
+        ret, frame = cap.read()
+        if not ret:
+            print("Failed to capture frame")
+            break
+            
+        frame = rescale_frame(frame, percent = 30)
 
-    # Display the resulting frame
-    cv2.imshow('frame', frame)
+        # Display the resulting frame
+        cv2.imshow('frame', frame)
 
-    # Display the resulting frame 2
-    frame2 = rescale_frame(frame, percent = 500)
-    cv2.imshow('frame2', frame2)
+        # Display the resulting frame 2
+        frame2 = rescale_frame(frame, percent = 500)
+        cv2.imshow('frame2', frame2)
 
-    if cv2.waitKey(20) & 0xFF == ord('q'):
-        break
-
-# When everthing done release the capture
-cap.release()
-cv2.destroyAllWindows
+        if cv2.waitKey(20) & 0xFF == ord('q'):
+            break
+finally:
+    # When everthing done release the capture
+    cap.release()
+    cv2.destroyAllWindows()
