@@ -84,8 +84,8 @@ def stack_images(scale, img_array):
     if rows_available:
         # Stack images horizontally
         hor = [np.hstack(img_row) for img_row in img_array]
-        # Stack rows vertically```python
-ver = np.vstack(hor)
+        # Stack rows vertically
+        ver = np.vstack(hor)
     else:
         # Stack images horizontally
         hor = np.hstack(img_array)
@@ -94,23 +94,31 @@ ver = np.vstack(hor)
     return cv2.resize(ver, None, fx=scale, fy=scale)
 
 
-while True:
-    success, img = cap.read()
-    img = cv2.resize(img, (width_img, height_img))
-    img_contour = img.copy()
+try:
+    while True:
+        success, img = cap.read()
+        if not success:
+            print("Failed to capture image")
+            break
+            
+        img = cv2.resize(img, (width_img, height_img))
+        img_contour = img.copy()
 
-    img_thres = preprocess_image(img)
-    biggest = get_contours(img_thres)
+        img_thres = preprocess_image(img)
+        biggest = get_contours(img_thres)
 
-    if biggest.size != 0:
-        img_warped = get_warp(img, biggest)
-        image_array = ([img_contour, img_warped])
-        cv2.imshow("Image Warped", img_warped)
-    else:
-        image_array = ([img_contour, img])
+        if biggest.size != 0:
+            img_warped = get_warp(img, biggest)
+            image_array = ([img_contour, img_warped])
+            cv2.imshow("Image Warped", img_warped)
+        else:
+            image_array = ([img_contour, img])
 
-    stacked_images = stack_images(0.6, image_array)
-    cv2.imshow("Capture Recording", stacked_images)
+        stacked_images = stack_images(0.6, image_array)
+        cv2.imshow("Capture Recording", stacked_images)
 
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
+finally:
+    cap.release()
+    cv2.destroyAllWindows()
